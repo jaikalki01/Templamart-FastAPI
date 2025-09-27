@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head> 
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <!-- Primary Meta Tags -->
+
+    <title>
+        Gravity Dashboard - {% block title %}{% endblock %} |
+    </title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Favicon and Icons -->
+    <link rel="apple-touch-icon" sizes="120x120" href="{{ url_for('static', path='dashboard/assets/img/logo.jpg') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', path='dashboard/assets/img/logo.jpg') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', path='dashboard/assets/img/logo.jpg') }}">
+    <link rel="manifest" href="{{ url_for('static', path='dashboard/assets/img/logo.jpg') }}">
+    <link rel="mask-icon" href="{{ url_for('static', path='dashboard/assets/img/logo.jpg') }}" color="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Stylesheets -->
+    <link type="text/css" href="{{ url_for('static', path='dashboard/assets/vendor/sweetalert2/dist/sweetalert2.min.css') }}" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <link type="text/css" href="{{ url_for('static', path='dashboard/assets/vendor/notyf/notyf.min.css') }}" rel="stylesheet">
+    <link type="text/css" href="{{ url_for('static', path='dashboard/assets/css/volt.css') }}" rel="stylesheet">
+
+    <!-- Specific Page JS goes HERE  -->
+    {% block stylesheets %}{% endblock stylesheets %}
+</head>
+
+<body>
+
+    {% include 'dash_layout/sidebar.html' %}
+    
+    <main class="content">
+
+      {% include 'dash_layout/navigation.html' %}
+
+      {% block content %}{% endblock content %} 
+
+      {% include 'dash_layout/settings-box.html' %}
+
+      {% include 'dash_layout/footer.html' %}
+
+    </main>
+
+  {% include 'dash_layout/scripts.html' %}
+    
+  <!-- Specific Page JS goes HERE  -->
+  {% block javascripts %}{% endblock javascripts %}  
+      
+</body>
+</html>

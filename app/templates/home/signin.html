@@ -1,0 +1,90 @@
+{% extends 'home_layout/home_layout.html' %}
+
+{% block content %}
+
+<main class="main padding-inside">
+<div class="container aos-init aos-animate pad-box" data-aos="fade-up" data-aos-delay="100">
+    <div class="row g-4 g-lg-5 justify-content-center">
+
+        <div class="col-lg-5">
+            <div class="contact-form aos-init aos-animate" data-aos="fade-up" data-aos-delay="300">
+
+
+
+                <form id="contactForm" method="post" action="/login" class="php-email-form aos-init aos-animate form-style"
+                      data-aos="fade-up" data-aos-delay="200">
+
+                     <div class="row text-left justify-content-between align-items-center py-3">
+                            <div class="col-auto">
+                                <h5 class="mb-0"> Login</h5>
+                            </div>
+                            <div class="col-auto">
+                                <p class="fs--1 text-600 mb-0">or <a href="/register">Create an Account</a></p>
+                            </div>
+                        </div>
+
+                    <div class="row gy-4">
+                        <div class="col-md-12"><input type="text" name="username" class="form-control"
+                                                      placeholder="Username or email" required=""></div>
+
+                        <div class="col-md-12"><input type="password" name="password" class="form-control"
+                                                      placeholder="Password" required=""></div>
+                        <p class="lost_password">
+                            <a href="/reset-password">Reset password?</a>
+                        </p>
+                        <div class="col-12 text-center">
+                            <button type="submit" class="btn-all">Login</button>
+                        </div>
+
+
+                    </div>
+                </form>
+                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                <script>
+                 document.getElementById('contactForm').addEventListener('submit', async function (e) {
+    e.preventDefault(); // Prevent default form submission
+
+    // Get form data directly
+    const formData = new FormData(this);
+
+    try {
+        const response = await fetch(this.action, {
+            method: 'POST',
+            body: formData, // ✅ Send formData directly (not JSON)
+        });
+
+        // Check if the response is OK
+        const data = await response.json();
+        console.log("Response Data:", data); // ✅ Log response data to check structure
+
+        if (response.ok) {
+            Swal.fire({
+                title: 'Success',
+                text: data.message,
+                icon: 'success',
+                timer: 2000,
+                showConfirmButton: false,
+            }).then(() => {
+                window.location.href = data.redirect; // Redirect if successful
+            });
+        } else {
+            Swal.fire({
+                title: 'Error',
+                text: data.error || 'Something went wrong!',
+                icon: 'error',
+            });
+        }
+    } catch (error) {
+        console.error("Error:", error);
+        Swal.fire('Error', 'Unable to submit your request. Please try again later.', 'error');
+    }
+});
+
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+{% endblock content %}

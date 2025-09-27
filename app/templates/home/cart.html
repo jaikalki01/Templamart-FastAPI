@@ -1,0 +1,136 @@
+{% extends 'home_layout/home_layout.html' %}
+
+{% block content %}
+
+
+<main class="tw-account-content-height  " id="main">
+    <div class="container">
+
+        <section class="py-5">
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="card mb-3">
+                        <div class="card-body p-4">
+                            <div class="woocommerce-notices-wrapper"></div>
+                            <form class="woocommerce-cart-form" action="/cart/" method="post">
+
+                                <table class="table table-borderless mb-0" cellspacing="0">
+                                    <tbody>
+
+                                    <tr class="cart_item">
+                                        <td class="ps-0">
+                                            <div class="d-flex position-relative align-items-center">
+                                                <img src="https://themewagon.com/wp-content/uploads/2019/01/thumbnail-bundle-80.webp"
+                                                     data-src="https://themewagon.com/wp-content/uploads/2019/01/thumbnail-bundle-80.webp"
+                                                     width="100" class="me-2 border rounded-3 lazy loaded" alt=""
+                                                     data-was-processed="true">
+                                                <div class="flex-1">
+                                                    <h5 class="fs-0 mb-0">
+                                                        <a href=""
+                                                           class="stretched-link text-decoration-none text-900 fw-bold">Bundle
+                                                            – 16 HTML5 Bootstrap Templates @80% OFF</a>
+                                                    </h5>
+                                                    <p class="fs--1 mb-0">License Type: Standard License</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-end align-middle pb-0 pe-0">
+                          <span>
+                            <span class="d-block fw-semi-bold">
+                              <span class="woocommerce-Price-amount amount"><bdi><span
+                                      class="woocommerce-Price-currencySymbol">$</span>139.00</bdi></span>                            </span>
+                            <a data-gtm4wp_product_data="{&quot;internal_id&quot;:103731,&quot;item_id&quot;:103731,&quot;item_name&quot;:&quot;Bundle - 16 HTML5 Bootstrap Templates @80% OFF&quot;,&quot;sku&quot;:&quot;2fc60085a98f1&quot;,&quot;price&quot;:139,&quot;stocklevel&quot;:null,&quot;stockstatus&quot;:&quot;instock&quot;,&quot;google_business_vertical&quot;:&quot;retail&quot;,&quot;item_category&quot;:&quot;Landing &amp; Website&quot;,&quot;id&quot;:103731,&quot;item_variant&quot;:&quot;standard&quot;,&quot;productlink&quot;:&quot;https:\/\/themewagon.com\/cart\/&quot;,&quot;item_brand&quot;:&quot;&quot;}"
+                               href="#"
+                               class="remove d-block link-400 text-decoration-underline fs--1"
+                               aria-label="Remove this item" data-product_id="103569" data-product_sku="2fc60085a98f1">Remove</a>                          </span>
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td colspan="6" class="actions px-0">
+
+                                            <div class="coupon d-flex">
+                                                <label for="coupon_code" class="d-none">Coupon:</label>
+                                                <input type="text" required="" name="coupon_code"
+                                                       class="input-text form-control me-2" id="coupon_code" value=""
+                                                       placeholder="Coupon code">
+                                                <button type="submit" class="btn btn-outline-success"
+                                                        name="apply_coupon" value="Apply coupon">Apply
+                                                </button>
+                                            </div>
+
+
+                                            <input type="hidden" id="woocommerce-cart-nonce"
+                                                   name="woocommerce-cart-nonce" value="f7a48aafda"><input type="hidden"
+                                                                                                           name="_wp_http_referer"
+                                                                                                           value="/cart/">
+                                        </td>
+                                    </tr>
+
+                                    </tbody>
+                                </table>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+
+
+                    <div class="cart-collaterals">
+                        <div class="card">
+                            <div class="card-body p-4">
+
+                                <div class="cart_totals calculated_shipping">
+
+
+                                    <table cellspacing="0" class="table">
+
+                                        <tbody>
+                                        <tr class="cart-subtotal">
+                                            <th class="ps-0">Subtotal</th>
+                                            <td class="pe-0 text-end" data-title="Subtotal"><span
+                                                    class="woocommerce-Price-amount amount"><bdi><span
+                                                    class="woocommerce-Price-currencySymbol">$</span>139.00</bdi></span>
+                                            </td>
+                                        </tr>
+
+
+                                        <tr class="order-total">
+                                            <th class="ps-0">Total</th>
+                                            <td class="pe-0 text-end" data-title="Total"><strong><span
+                                                    class="woocommerce-Price-amount amount"><bdi><span
+                                                    class="woocommerce-Price-currencySymbol">$</span>139.00</bdi></span></strong>
+                                            </td>
+                                        </tr>
+
+
+                                        </tbody>
+                                    </table>
+
+                                    <div class="wc-proceed-to-checkout">
+                                        <a href="/checkout/"
+                                           class="btn btn-success d-block w-100">
+                                            Proceed to checkout</a>
+                                    </div>
+
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+    </div>
+</main>>
+
+</main>
+
+
+{% endblock content %}

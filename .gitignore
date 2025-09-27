@@ -1,0 +1,10 @@
+.env
+*.pem
+*.crt
+keys/
+full-chain/
+.idea/
+__pycache__/
+*.log
+static/
+uploads/

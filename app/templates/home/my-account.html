@@ -1,0 +1,80 @@
+{% extends 'home_layout/home_layout.html' %}
+
+{% block content %}
+
+
+
+
+
+
+
+<main class="main padding-inside">
+<div class="container aos-init aos-animate pad-box" data-aos="fade-up" data-aos-delay="100">
+    <div class="row g-4 g-lg-5 justify-content-center">
+
+        <div class="col-lg-5">
+            <div class="contact-form aos-init aos-animate" data-aos="fade-up" data-aos-delay="300">
+
+
+
+               <form id="contactForm" action="/user-register" method="post" class="php-email-form aos-init aos-animate form-style"
+      data-aos="fade-up" data-aos-delay="200">
+
+    <div class="row text-left justify-content-between align-items-center py-3">
+        <div class="col-auto">
+            <h5 class="mb-0">Register</h5>
+        </div>
+        <div class="col-auto">
+            <p class="fs--1 text-600 mb-0">Have an account? <a href="/signIn">Sign in</a></p>
+        </div>
+    </div>
+
+    <div class="row gy-4">
+        <div class="col-md-6"><input type="text" name="username" class="form-control" placeholder="User Name" required></div>
+
+        <div class="col-md-6"><input type="text" name="full_name" class="form-control" placeholder="Full Name" required></div>
+
+        <div class="col-md-12"><input type="email" name="email" class="form-control" placeholder="Your Email" required></div>
+
+        <div class="col-12"><input type="number" name="phone_number" class="form-control" placeholder="Mobile" required></div>
+
+        <div class="col-md-6"><input type="password" name="password" class="form-control" placeholder="Password" required></div>
+
+        <div class="col-md-6"><input type="password" name="repeat_password" class="form-control" placeholder="Repeat Password" required></div>
+
+        <!-- Dynamically generated math problem -->
+        <div class="col-12">
+            <label for="mathProblem">Solve this problem to create an account:</label>
+            <div id="mathProblem"><strong>{{ num1 }} + {{ num2 }} = ?</strong></div>
+
+            <input type="number" name="math_answer" class="form-control" placeholder="Your Answer" required>
+            <input type="hidden" name="correct_answer" value="{{ correct_answer }}">
+        </div>
+
+        <div class="col-12 text-center">
+            <button type="submit" class="btn-all">Register</button>
+        </div>
+    </div>
+</form>
+                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    {% for message, category in messages %}
+    <script>
+        Swal.fire({
+            icon: "{{ 'success' if category == 'success' else 'error' }}",
+            title: "{{ message }}",
+            timer: 3000,
+            showConfirmButton: false
+        });
+    </script>
+{% endfor %}
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+  </main>
+{% endblock content %}
